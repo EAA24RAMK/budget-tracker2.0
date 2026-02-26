@@ -1,0 +1,74 @@
+Metadata-Version: 2.4
+Name: budget-tracker-2
+Version: 0.1.0
+Summary: Local-first budget tracker backend
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi<1.0.0,>=0.116.0
+Requires-Dist: uvicorn[standard]<1.0.0,>=0.35.0
+Requires-Dist: pydantic-settings<3.0.0,>=2.10.0
+Requires-Dist: sqlalchemy<3.0.0,>=2.0.38
+Requires-Dist: alembic<2.0.0,>=1.14.0
+Requires-Dist: passlib<2.0.0,>=1.7.4
+Requires-Dist: python-multipart<1.0.0,>=0.0.20
+Requires-Dist: email-validator<3.0.0,>=2.2.0
+Requires-Dist: itsdangerous<3.0.0,>=2.2.0
+Provides-Extra: dev
+Requires-Dist: pytest<9.0.0,>=8.4.0; extra == "dev"
+Requires-Dist: httpx<1.0.0,>=0.28.0; extra == "dev"
+
+# Budget Tracker 2.0
+
+Local-first, privacy-focused budget tracker inspired by `saabendtsen/family-budget` functionality, with a custom UI and design.
+
+## Quick start (local Python)
+
+```bash
+make env
+make install
+make migrate
+make run
+```
+
+API health check: `http://localhost:8000/health`
+
+## Migration note
+
+If you already have tables from earlier local runs and `make migrate` says tables already exist:
+
+```bash
+make stamp
+```
+
+Then continue with:
+
+```bash
+make test
+make run
+```
+
+## Auth endpoints (Epic 2)
+
+- `POST /auth/register`
+- `POST /auth/login`
+- `POST /auth/logout`
+- `GET /auth/me` (requires active session cookie)
+
+## Quick start (Docker)
+
+```bash
+make up
+```
+
+## Project docs
+
+- `docs/PROJECT_PLAN.md`: scope, architecture, milestones, and delivery strategy.
+- `docs/BACKLOG.md`: prioritized tasks with status.
+- `docs/DECISIONS.md`: architecture/implementation decisions (ADR-style log).
+
+## Working model
+
+1. Keep functionality parity as the target.
+2. Build backend/domain logic first with tests.
+3. Build custom frontend UI on top of stable APIs.
+4. Run local-only by default (Docker + local DB volume).
